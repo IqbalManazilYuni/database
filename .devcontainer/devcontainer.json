@@ -1,0 +1,18 @@
+{
+  "name": "App + Postgres",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/postgres:1": {
+      "version": "16",
+      "db": "appdb",
+      "user": "appuser",
+      "password": "apppass"
+    }
+  },
+  "forwardPorts": [5432],
+  "postCreateCommand": "psql postgresql://appuser:apppass@localhost:5432/appdb -c 'SELECT 1;' || true",
+  "remoteEnv": {
+    "DATABASE_URL": "postgresql://appuser:apppass@localhost:5432/appdb"
+  }
+}
